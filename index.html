@@ -3438,7 +3438,7 @@ function updateCatNavButtons() {
     flingLast = now;
     flingV *= Math.pow(0.94, dt / 16);
     const cur = strip.scrollLeft;
-    const next = Math.max(0, Math.min(maxScroll(), cur - flingV * dt));
+    const next = Math.max(0, Math.min(maxScroll(), cur - flingV * (dt / 16)));
     if (Math.abs(flingV) < 0.25 || Math.abs(next - cur) < 0.5) { flingV = 0; return; }
     strip.scrollLeft = next;
     flingRaf = requestAnimationFrame(flingFrame);
