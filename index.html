@@ -229,7 +229,20 @@
     touch-action: pan-x;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+  }
+  /* JS drag mode: horizontal drags are driven by the page itself in BOTH directions
+     (so a WebView/parent swipe never steals the rightward drag), while vertical
+     page scrolling stays native. */
+  .cat-strip.js-drag {
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .cat-strip.js-drag .cat-btn {
+    touch-action: pan-y;
+    -webkit-user-drag: none;
   }
   .cat-strip::-webkit-scrollbar { display: none; }
 
@@ -3391,12 +3404,115 @@ function updateCatNavButtons() {
   const prevBtn = document.getElementById('catPrevBtn');
   const nextBtn = document.getElementById('catNextBtn');
   if (!strip || !prevBtn || !nextBtn) return;
-  prevBtn.onclick = () => strip.scrollBy({ left: -220, behavior: 'smooth' });
-  nextBtn.onclick = () => strip.scrollBy({ left: 220, behavior: 'smooth' });
+
+  const maxScroll = () => Math.max(0, strip.scrollWidth - strip.clientWidth);
+  const stepWidth = () => Math.max(120, Math.round(strip.clientWidth * 0.7));
+  const scrollStripTo = (left) => {
+    const target = Math.max(0, Math.min(maxScroll(), left));
+    if (strip.scrollTo) strip.scrollTo({ left: target, behavior: 'smooth' });
+    else strip.scrollLeft = target;
+  };
+
+  prevBtn.onclick = () => { stopFling(); scrollStripTo(strip.scrollLeft - stepWidth()); };
+  nextBtn.onclick = () => { stopFling(); scrollStripTo(strip.scrollLeft + stepWidth()); };
   strip.addEventListener('scroll', updateCatNavButtons, { passive: true });
-  strip.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
-  strip.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
   window.addEventListener('resize', updateCatNavButtons);
+
+  /* Touch drag in both directions, driven directly by the page (scrollLeft) instead of
+     relying on the WebView's native horizontal scrolling, which was only following
+     leftward drags (to the right tabs). Vertical drags are left to the browser so the
+     page still scrolls up and down. */
+  strip.classList.add('js-drag');
+  let drag = null;
+  let flingRaf = 0, flingV = 0, flingLast = 0;
+  let suppressClickUntil = 0;
+
+  function stopFling() {
+    if (flingRaf) { cancelAnimationFrame(flingRaf); flingRaf = 0; }
+    flingV = 0;
+  }
+  function flingFrame() {
+    flingRaf = 0;
+    const now = performance.now();
+    const dt = Math.min(34, Math.max(1, now - flingLast));
+    flingLast = now;
+    flingV *= Math.pow(0.94, dt / 16);
+    const cur = strip.scrollLeft;
+    const next = Math.max(0, Math.min(maxScroll(), cur - flingV * dt));
+    if (Math.abs(flingV) < 0.25 || Math.abs(next - cur) < 0.5) { flingV = 0; return; }
+    strip.scrollLeft = next;
+    flingRaf = requestAnimationFrame(flingFrame);
+  }
+  function findTouch(list, id) {
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].identifier === id) return list[i];
+    }
+    return null;
+  }
+
+  strip.addEventListener('touchstart', (e) => {
+    stopFling();
+    e.stopPropagation();
+    if (e.touches.length !== 1) { drag = null; return; }
+    const t = e.touches[0];
+    drag = {
+      id: t.identifier, startX: t.clientX, startY: t.clientY,
+      lastX: t.clientX, lastT: performance.now(),
+      startLeft: strip.scrollLeft, vx: 0,
+      moved: false, decided: false, horizontal: false
+    };
+  }, { passive: true });
+
+  strip.addEventListener('touchmove', (e) => {
+    if (!drag) return;
+    const t = findTouch(e.touches, drag.id);
+    if (!t) return;
+    const dx = t.clientX - drag.startX;
+    const dy = t.clientY - drag.startY;
+    if (!drag.decided) {
+      const ax = Math.abs(dx), ay = Math.abs(dy);
+      if (ax < 4 && ay < 4) return;
+      drag.decided = true;
+      drag.horizontal = ax >= ay;
+      if (!drag.horizontal) return; // vertical: let the page scroll natively
+    }
+    if (!drag.horizontal) return;
+    if (e.cancelable) e.preventDefault(); // claim the horizontal gesture
+    e.stopPropagation();
+    const now = performance.now();
+    const dt = Math.max(1, now - drag.lastT);
+    drag.vx = drag.vx * 0.6 + ((t.clientX - drag.lastX) / dt) * 16 * 0.4;
+    drag.lastX = t.clientX;
+    drag.lastT = now;
+    if (Math.abs(dx) > 6) drag.moved = true;
+    strip.scrollLeft = Math.max(0, Math.min(maxScroll(), drag.startLeft - dx));
+  }, { passive: false });
+
+  function finishDrag(e, canceled) {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (!d.horizontal) return;
+    e.stopPropagation();
+    if (d.moved) {
+      if (e.type === 'touchend' && e.cancelable) e.preventDefault(); // no tab tap after a drag
+      suppressClickUntil = performance.now() + 400;
+      if (!canceled && Math.abs(d.vx) > 0.3) {
+        flingV = d.vx;
+        flingLast = performance.now();
+        flingRaf = requestAnimationFrame(flingFrame);
+      }
+    }
+  }
+  strip.addEventListener('touchend', (e) => finishDrag(e, false), { passive: false });
+  strip.addEventListener('touchcancel', (e) => finishDrag(e, true), { passive: true });
+  strip.addEventListener('click', (e) => {
+    if (performance.now() < suppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClickUntil = 0;
+    }
+  }, true);
 })();
 
 render();
