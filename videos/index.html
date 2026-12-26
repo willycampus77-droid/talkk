@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TalkK 쇼츠 모아보기</title>
+<meta name="description" content="지금까지 만든 TalkK 쇼츠를 한 곳에서 바로 볼 수 있는 보관함">
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --line:#262b36; --txt:#f2f4f8; --dim:#9aa3b2;
+    --accent:#f5c84b; --pill:#232836;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%}
+  a{color:inherit}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+  header.top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  h1{font-family:Jua,"Pretendard",sans-serif;font-weight:400;font-size:26px;margin:0;letter-spacing:-.2px}
+  .count{color:var(--dim);font-size:13px}
+  .sub{color:var(--dim);font-size:14px;margin:2px 0 16px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--txt);
+    font-size:14px;padding:9px 14px;border-radius:999px;min-height:40px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--accent);color:#1a1508;border-color:var(--accent);font-weight:700}
+  .day{font-size:13px;color:var(--dim);margin:18px 2px 8px;letter-spacing:.1px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}
+  .vwrap{position:relative;background:#000}
+  video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
+  .meta{padding:12px 14px 14px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--pill);color:var(--accent);margin-bottom:6px}
+  .title{font-size:16px;font-weight:700;margin:0 0 4px;line-height:1.35}
+  .desc{font-size:13px;color:var(--dim);margin:0;line-height:1.5}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;
+    padding:9px 12px;border-radius:10px;background:var(--pill);min-height:38px}
+  .btn.ig{background:#2a1f33;color:#e8c8ff}
+  .btn.yt{background:#2b1c1c;color:#ffb3b3}
+  .btn.plain{color:var(--txt)}
+  .empty{display:none;color:var(--dim);text-align:center;padding:30px 0}
+  footer{margin-top:24px;color:var(--dim);font-size:12px;text-align:center;line-height:1.6}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>TalkK 쇼츠 모아보기 🎬</h1>
+    <span class="count" id="count"></span>
+  </header>
+  <p class="sub">지금까지 만든 쇼츠·릴스·엔딩을 한 곳에 모았어요. ▶ 누르면 바로 재생돼요.</p>
+
+  <div class="chips" role="group" aria-label="분류">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">전체</button>
+    <button class="chip" type="button" data-f="real" aria-pressed="false">실사 드라마·K-POP</button>
+    <button class="chip" type="button" data-f="ani" aria-pressed="false">애니 쇼츠</button>
+    <button class="chip" type="button" data-f="ending" aria-pressed="false">엔딩</button>
+  </div>
+
+  <div id="list">
+
+    <p class="day" data-cat="real">2026.12.26 · 오늘</p>
+
+    <article class="card" data-cat="real">
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" poster="thumbs/drama02.jpg" src="v/drama02.mp4"></video>
+      </div>
+      <div class="meta">
+        <span class="badge">실사 드라마 #2</span>
+        <p class="title">「아니~ 그게 아니라요…」</p>
+        <p class="desc">카페에서 봉투를 잘못 건넨 순간 · 32초 · 2026.12.26</p>
+        <div class="links"><a class="btn plain" href="v/drama02.mp4">원본 영상</a></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="real">
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" poster="thumbs/kpop01.jpg" src="v/kpop01.mp4"></video>
+      </div>
+      <div class="meta">
+        <span class="badge">실사 K-POP #1</span>
+        <p class="title">「보고 싶었어요. 진짜 많이요.」</p>
+        <p class="desc">정국 콘서트 훅 → 눈 내리는 버스정류장 재회 · 38초 · 2026.12.26</p>
+        <div class="links"><a class="btn plain" href="v/kpop01.mp4">원본 영상</a></div>
+      </div>
+    </article>
+
+    <p class="day" data-cat="real">2026.12.25 · 첫 업로드</p>
+
+    <article class="card" data-cat="real">
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" poster="thumbs/drama01.jpg" src="v/drama01.mp4"></video>
+      </div>
+      <div class="meta">
+        <span class="badge">실사 드라마 #1</span>
+        <p class="title">「괜찮아요」 (v14)</p>
+        <p class="desc">카페 아아 쏟기 · 지민·RM 훅 + 칠판 + 호랑이 엔딩 · 38.5초 · 2026.12.25</p>
+        <div class="links">
+          <a class="btn ig" href="https://www.instagram.com/reel/DhX0is-TEgG/" target="_blank" rel="noopener">인스타 릴스</a>
+          <a class="btn yt" href="https://www.youtube.com/shorts/BsneTDYiUVA" target="_blank" rel="noopener">유튜브 쇼츠</a>
+        </div>
+      </div>
+    </article>
+
+    <p class="day" data-cat="ani">2026.12.23 · 애니 쇼츠</p>
+
+    <article class="card" data-cat="ani">
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" poster="thumbs/ani_drama01.jpg" src="v/ani_drama01.mp4"></video>
+      </div>
+      <div class="meta">
+        <span class="badge">애니 드라마 #1</span>
+        <p class="title">「괜찮아요」</p>
+        <p class="desc">웹툰 장면 + 핵심 표현 + 답장 · 21.9초 · 2026.12.23</p>
+      </div>
+    </article>
+
+    <article class="card" data-cat="ani">
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" poster="thumbs/ani_drama02.jpg" src="v/ani_drama02.mp4"></video>
+      </div>
+      <div class="meta">
+        <span class="badge">애니 드라마 #2</span>
+        <p class="title">「아니~ 그게 아니라요…」</p>
+        <p class="desc">웹툰 장면 + 핵심 표현 + 반전 · 19.9초 · 2026.12.23</p>
+      </div>
+    </article>
+
+    <article class="card" data-cat="ani">
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" poster="thumbs/ani_kpop01.jpg" src="v/ani_kpop01.mp4"></video>
+      </div>
+      <div class="meta">
+        <span class="badge">애니 K-POP #1</span>
+        <p class="title">BTS · 봄날 (Spring Day)</p>
+        <p class="desc">「보고 싶었어요. 진짜 많이요.」 · 21.0초 · 2026.12.23</p>
+      </div>
+    </article>
+
+    <article class="card" data-cat="ani">
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" poster="thumbs/ani_kpop02.jpg" src="v/ani_kpop02.mp4"></video>
+      </div>
+      <div class="meta">
+        <span class="badge">애니 K-POP #2</span>
+        <p class="title">아이유 · 밤편지 (Through the Night)</p>
+        <p class="desc">「오늘 하늘이 너무 예뻐서, 네 생각이 났어.」 · 21.6초 · 2026.12.23</p>
+      </div>
+    </article>
+
+    <p class="day" data-cat="ending">엔딩</p>
+
+    <article class="card" data-cat="ending">
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" poster="thumbs/ending_welcome.jpg" src="v/ending_welcome.mp4"></video>
+      </div>
+      <div class="meta">
+        <span class="badge">호랑이 엔딩</span>
+        <p class="title">「어서 와~ 톡케이!」</p>
+        <p class="desc">4초 · 2026.12.23</p>
+      </div>
+    </article>
+
+    <p class="empty" id="empty">이 분류에는 아직 영상이 없어요.</p>
+  </div>
+
+  <footer>
+    TalkK · <a href="https://willycampus77-droid.github.io/talkk/">앱 열기</a> · <a href="https://www.youtube.com/@TalkK_official">유튜브 채널</a>
+  </footer>
+</div>
+
+<script>
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('#list .card');
+  const days = document.querySelectorAll('#list .day');
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+
+  function apply(f){
+    let n = 0;
+    cards.forEach(c => {
+      const show = (f === 'all' || c.dataset.cat === f);
+      c.style.display = show ? '' : 'none';
+      if (show) n++;
+    });
+    days.forEach(d => { d.style.display = (f === 'all' || d.dataset.cat === f) ? '' : 'none'; });
+    count.textContent = n + '개 영상';
+    empty.style.display = n ? 'none' : 'block';
+  }
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(o => o.setAttribute('aria-pressed', o === ch ? 'true' : 'false'));
+    apply(ch.dataset.f);
+  }));
+  apply('all');
+</script>
+</body>
+</html>
