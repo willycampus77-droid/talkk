@@ -1318,7 +1318,7 @@
         <button class="play-btn secondary" id="btnPlayLine">🗣 My Line</button>
         <button class="play-btn secondary" id="btnPlaySlow">🐢 Slow</button>
       </div>
-      <a class="yt-link" id="ytLink" href="https://www.youtube.com/results?search_query=K-drama+Korean+phrase" target="_blank" rel="noopener noreferrer" hidden><span class="yt-tri">▶</span><span>유튜브에서 영상 보기</span></a>
+      <a class="yt-link" id="ytLink" href="https://www.youtube.com/results?search_query=K-drama+Korean+phrase" target="_blank" rel="noopener noreferrer" hidden><span class="yt-tri">▶</span><span id="ytLabel">유튜브에서 영상 보기</span></a>
       </div>
 
       <div class="pro-card" id="proCard" hidden>
@@ -1369,6 +1369,7 @@ const CATEGORIES = [
         id: 'drama_1',
         speakerQ: 'Sophie (France)',
         ytQuery: 'K드라마 괜찮아요 진짜 괜찮아요 명장면',
+        ytUrl: 'https://www.youtube.com/shorts/BsneTDYiUVA',
         image: 'images/scene-drama.jpg',
         speakerA: '민준 (Seoul)',
         ko: '괜찮아요~ 진짜 괜찮아요!',
@@ -1397,6 +1398,7 @@ const CATEGORIES = [
         id: 'drama_2',
         speakerQ: 'Mia (Canada)',
         ytQuery: 'K드라마 아니 그게 아니라요 장면',
+        ytUrl: 'https://www.youtube.com/shorts/jXt4Cb66RN4',
         image: 'images/scene-drama-2.jpg',
         speakerA: '도윤 (Seoul)',
         ko: '아니~ 그게 아니라요…',
@@ -1602,6 +1604,7 @@ const CATEGORIES = [
         id: "drama_11",
         speakerQ: 'Nadia (Poland)',
         ytQuery: "K드라마 선재 업고 튀어 안 돼 명장면",
+        ytUrl: "https://www.youtube.com/shorts/zlnXKAkbVN0",
         image: "images/scene-drama-11.jpg",
         speakerA: '현우 (Seoul)',
         ko: "안 돼~?",
@@ -1635,6 +1638,7 @@ const CATEGORIES = [
         "artist": "BTS",
         "song": "봄날 (Spring Day)",
         "ytQuery": "BTS Spring Day Official MV",
+        "ytUrl": "https://www.youtube.com/shorts/-1GefKg6wdo",
         "image": "images/scene-kpop-1.jpg",
         "aspect": "portrait",
         "speakerQ": 'Freya (Norway)',
@@ -3076,11 +3080,17 @@ function render() {
     trackEl.hidden = true;
   }
 
-  // YouTube search link (K-POP song / K-Drama scene)
+  // YouTube link: official @TalkK_official short once uploaded, otherwise search
   const ytLinkEl = document.getElementById('ytLink');
-  if (phrase.ytQuery) {
+  const ytLabelEl = document.getElementById('ytLabel');
+  if (phrase.ytUrl) {
+    ytLinkEl.href = phrase.ytUrl;
+    ytLinkEl.hidden = false;
+    if (ytLabelEl) ytLabelEl.textContent = '유튜브 쇼츠 보기';
+  } else if (phrase.ytQuery) {
     ytLinkEl.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(phrase.ytQuery);
     ytLinkEl.hidden = false;
+    if (ytLabelEl) ytLabelEl.textContent = '유튜브에서 영상 보기';
   } else {
     ytLinkEl.hidden = true;
   }
