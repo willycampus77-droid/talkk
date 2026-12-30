@@ -3103,17 +3103,13 @@ function render() {
     trackEl.hidden = true;
   }
 
-  // YouTube link: official @TalkK_official short once uploaded, otherwise search
+  // YouTube link: official @TalkK_official short only when uploaded for this episode
   const ytLinkEl = document.getElementById('ytLink');
   const ytLabelEl = document.getElementById('ytLabel');
   if (phrase.ytUrl) {
     ytLinkEl.href = phrase.ytUrl;
     ytLinkEl.hidden = false;
     if (ytLabelEl) ytLabelEl.textContent = '유튜브 쇼츠 보기';
-  } else if (phrase.ytQuery) {
-    ytLinkEl.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(phrase.ytQuery);
-    ytLinkEl.hidden = false;
-    if (ytLabelEl) ytLabelEl.textContent = '유튜브에서 영상 보기';
   } else {
     ytLinkEl.hidden = true;
   }
