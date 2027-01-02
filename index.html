@@ -346,6 +346,84 @@
     display: block;
   }
 
+  /* K-POP living scene motion (all 13 K-POP cards, CSS only) */
+  .scene-img-wrap .scene-fx {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    overflow: hidden; display: none;
+  }
+  .scene-img-wrap.kpop-live .scene-fx { display: block; }
+  .scene-img-wrap .bubble-overlay { z-index: 2; }
+  .scene-img-wrap.kpop-live img {
+    animation: kpopBreathe var(--kb-dur, 13s) ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .scene-img-wrap.kpop-live.playing img {
+    animation: sceneKenBurnsActive 4.5s ease-in-out infinite alternate;
+  }
+  @keyframes kpopBreathe {
+    0%   { transform: scale(var(--kb-s0, 1.02)) translate3d(var(--kb-x0, 0%), var(--kb-y0, 0%), 0); }
+    50%  { transform: scale(var(--kb-s1, 1.072)) translate3d(var(--kb-x1, -1%), var(--kb-y1, -0.5%), 0); }
+    100% { transform: scale(var(--kb-s2, 1.05)) translate3d(var(--kb-x2, 1.1%), var(--kb-y2, 0.5%), 0); }
+  }
+  .scene-img-wrap.kpop-v1 { --kb-dur: 12.5s; --kb-s0: 1.02; --kb-s1: 1.072; --kb-s2: 1.05; --kb-x0: -1.1%; --kb-x1: 0.5%; --kb-x2: 1.4%; --kb-y0: 0.2%; --kb-y1: -0.6%; --kb-y2: 0.4%; --fx-sweep: 8.2s; --fx-glow: 6.2s; }
+  .scene-img-wrap.kpop-v2 { --kb-dur: 13.5s; --kb-s0: 1.03; --kb-s1: 1.068; --kb-s2: 1.05; --kb-x0: 1.2%; --kb-x1: -0.4%; --kb-x2: -1.4%; --kb-y0: 0.2%; --kb-y1: -0.5%; --kb-y2: 0.5%; --fx-sweep: 9.4s; --fx-glow: 7.0s; }
+  .scene-img-wrap.kpop-v3 { --kb-dur: 12s; --kb-s0: 1.025; --kb-s1: 1.075; --kb-s2: 1.055; --kb-x0: 0.3%; --kb-x1: -0.6%; --kb-x2: 0.6%; --kb-y0: 0.9%; --kb-y1: -0.2%; --kb-y2: -0.9%; --fx-sweep: 7.6s; --fx-glow: 5.8s; }
+  .scene-img-wrap.kpop-v4 { --kb-dur: 14s; --kb-s0: 1.03; --kb-s1: 1.07; --kb-s2: 1.05; --kb-x0: -0.3%; --kb-x1: 0.6%; --kb-x2: -0.5%; --kb-y0: -0.8%; --kb-y1: 0%; --kb-y2: 0.8%; --fx-sweep: 10.2s; --fx-glow: 7.4s; }
+  .scene-img-wrap.kpop-v5 { --kb-dur: 13s; --kb-s0: 1.02; --kb-s1: 1.07; --kb-s2: 1.05; --kb-x0: -1.2%; --kb-x1: 0.3%; --kb-x2: 1.3%; --kb-y0: 0.6%; --kb-y1: -0.3%; --kb-y2: -0.7%; --fx-sweep: 8.8s; --fx-glow: 6.6s; }
+  .scene-img-wrap.kpop-v6 { --kb-dur: 12.8s; --kb-s0: 1.025; --kb-s1: 1.068; --kb-s2: 1.048; --kb-x0: 1.1%; --kb-x1: -0.4%; --kb-x2: -1.3%; --kb-y0: -0.6%; --kb-y1: 0.3%; --kb-y2: 0.8%; --fx-sweep: 9.0s; --fx-glow: 6.0s; }
+  .scene-fx::before {
+    content: ""; position: absolute; top: -25%; bottom: -25%; left: -48%; width: 62%;
+    background: linear-gradient(100deg, rgba(255,246,214,0) 0%, rgba(255,246,214,0.30) 40%, rgba(255,252,236,0.50) 50%, rgba(255,246,214,0.30) 60%, rgba(255,246,214,0) 100%);
+    mix-blend-mode: screen; filter: blur(2px);
+    animation: kpopSweep var(--fx-sweep, 8.6s) cubic-bezier(0.4, 0, 0.3, 1) infinite;
+  }
+  @keyframes kpopSweep {
+    0%   { transform: translate3d(0, 0, 0) rotate(7deg); opacity: 0; }
+    8%   { opacity: 0.85; }
+    46%  { transform: translate3d(310%, 0, 0) rotate(7deg); opacity: 0.75; }
+    60%, 100% { transform: translate3d(310%, 0, 0) rotate(7deg); opacity: 0; }
+  }
+  .scene-fx::after {
+    content: ""; position: absolute; inset: 0; opacity: 0.6;
+    background:
+      radial-gradient(58% 42% at 76% 10%, rgba(255,224,160,0.48), rgba(255,224,160,0) 70%),
+      radial-gradient(52% 40% at 16% 92%, rgba(255,206,196,0.28), rgba(255,206,196,0) 72%);
+    mix-blend-mode: screen;
+    animation: kpopGlow var(--fx-glow, 6.5s) ease-in-out infinite alternate;
+  }
+  @keyframes kpopGlow { 0% { opacity: 0.35; } 100% { opacity: 0.92; } }
+  .scene-fx i {
+    position: absolute; bottom: -8%; left: var(--px, 50%);
+    width: var(--ps, 9px); height: var(--ps, 9px); border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,244,0.98), rgba(255,231,170,0.58) 44%, rgba(255,214,150,0) 72%);
+    opacity: 0; pointer-events: none;
+    animation: kpopFloat var(--pd, 7.5s) linear var(--pdel, 0s) infinite;
+    will-change: transform, opacity;
+  }
+  .scene-fx i:nth-child(1)  { --px: 5%;  --ps: 7px;  --pd: 7.8s; --pdel: 0s;   --pdx: 14px;  --po: 0.85; }
+  .scene-fx i:nth-child(2)  { --px: 14%; --ps: 4px;  --pd: 6.4s; --pdel: 1.6s; --pdx: -9px;  --po: 0.7; }
+  .scene-fx i:nth-child(3)  { --px: 24%; --ps: 10px; --pd: 9.2s; --pdel: 3.1s; --pdx: 18px;  --po: 0.75; }
+  .scene-fx i:nth-child(4)  { --px: 33%; --ps: 5px;  --pd: 8.0s; --pdel: 0.7s; --pdx: -12px; --po: 0.8; }
+  .scene-fx i:nth-child(5)  { --px: 44%; --ps: 12px; --pd: 10.6s; --pdel: 4.4s; --pdx: 10px; --po: 0.62; }
+  .scene-fx i:nth-child(6)  { --px: 53%; --ps: 6px;  --pd: 7.0s; --pdel: 2.3s; --pdx: -14px; --po: 0.85; }
+  .scene-fx i:nth-child(7)  { --px: 63%; --ps: 9px;  --pd: 8.6s; --pdel: 5.2s; --pdx: 12px;  --po: 0.72; }
+  .scene-fx i:nth-child(8)  { --px: 72%; --ps: 5px;  --pd: 6.8s; --pdel: 1.1s; --pdx: -8px;  --po: 0.8; }
+  .scene-fx i:nth-child(9)  { --px: 79%; --ps: 11px; --pd: 9.8s; --pdel: 3.8s; --pdx: 16px;  --po: 0.64; }
+  .scene-fx i:nth-child(10) { --px: 86%; --ps: 4px;  --pd: 6.2s; --pdel: 2.9s; --pdx: -10px; --po: 0.75; }
+  .scene-fx i:nth-child(11) { --px: 92%; --ps: 8px;  --pd: 8.4s; --pdel: 0.4s; --pdx: 9px;   --po: 0.8; }
+  .scene-fx i:nth-child(12) { --px: 39%; --ps: 3px;  --pd: 5.8s; --pdel: 4.9s; --pdx: 7px;   --po: 0.9; }
+  @keyframes kpopFloat {
+    0%   { transform: translate3d(0, 0, 0) scale(0.55); opacity: 0; }
+    10%  { opacity: var(--po, 0.8); }
+    55%  { transform: translate3d(var(--pdx, 12px), calc(var(--ptravel, 78vh) * -0.55), 0) scale(1.06); }
+    90%  { opacity: var(--po, 0.8); }
+    100% { transform: translate3d(calc(var(--pdx, 12px) * -0.8), calc(var(--ptravel, 78vh) * -1), 0) scale(0.7); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-img-wrap.kpop-live img,
+    .scene-fx::before, .scene-fx::after, .scene-fx i { animation: none !important; }
+    .scene-fx::before { opacity: 0; }
+  }
   .scene-img-wrap.playing img {
     animation: sceneKenBurnsActive 4.5s ease-in-out infinite alternate;
   }
@@ -1275,6 +1353,7 @@
       <div class="scene-img-wrap">
         <img id="sceneImg" src="images/scene-drama.jpg" alt="Scene illustration">
         <video id="sceneVid" autoplay loop muted playsinline hidden></video>
+        <div class="scene-fx" id="sceneFx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="bubble-overlay">
           <div class="speech-pill q" id="overlayQ"></div>
           <div class="speech-pill a" id="overlayA"></div>
@@ -1741,7 +1820,6 @@ const CATEGORIES = [
         "ytQuery": "BLACKPINK DDU-DU DDU-DU Official MV",
         "ytUrl": "https://www.youtube.com/shorts/s5zMAVdPNWY",
         "image": "images/scene-kpop-3.jpg",
-        "video": "images/scene-kpop-3.mp4",
         "aspect": "portrait",
         "speakerQ": 'Kenji (Japan)',
         "speakerA": '서연 (Seoul)',
@@ -1809,7 +1887,6 @@ const CATEGORIES = [
         "ytQuery": "NewJeans Ditto Official MV",
         "ytUrl": "https://www.youtube.com/shorts/RDTmcFxWkzo",
         "image": "images/scene-kpop-5.jpg",
-        "video": "images/scene-kpop-5.mp4",
         "aspect": "portrait",
         "speakerQ": 'Olivia (Australia)',
         "speakerA": '승현 (Seoul)',
@@ -3184,6 +3261,11 @@ function render() {
     wrapEl.style.aspectRatio = aspect;
     wrapEl.classList.toggle('portrait', aspect === '4 / 5');
     wrapEl.classList.toggle('wide', aspect === '16 / 9');
+    const kpopLive = cat.id === 'kpop' && !locked;
+    wrapEl.classList.toggle('kpop-live', kpopLive);
+    const kpopN = parseInt(String(phrase.id).split('_')[1], 10) || 1;
+    const kpopPreset = kpopLive ? ((kpopN - 1) % 6) + 1 : 0;
+    for (let kp = 1; kp <= 6; kp++) wrapEl.classList.toggle('kpop-v' + kp, kp === kpopPreset);
   }
   const overlayEl = document.querySelector('.bubble-overlay');
   if (overlayEl) {
